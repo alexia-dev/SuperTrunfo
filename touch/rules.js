@@ -1,0 +1,5 @@
+export const attributes=['População (mi) ↑','PIB (bi) ↑','Área (mil km²) ↑','Turismo (pts) ↑','Densidade ↓'];
+export const deck=[['São Paulo',46.65,2.38,248.2,150,166.23,true],['Rio de Janeiro',17.46,.86,43.8,120,381.87],['Minas Gerais',21.17,.65,586.5,90,35.76],['Bahia',14.93,.31,564.7,80,26.03],['Paraná',11.52,.46,199.3,70,57.85],['Amazonas',4.21,.11,1559.1,40,2.67],['Ceará',9.13,.17,148.9,60,60.67],['Rio Grande do Sul',11.42,.48,281.7,75,40.37],['Pernambuco',9.54,.25,98.1,85,97.26],['Pará',8.12,.23,1247.7,55,6.52],['Santa Catarina',7.61,.35,95.7,95,79.49],['Goiás',7.06,.27,340.1,65,20.75]];
+export function compare(a,b,i){if(a[6]&&b[6])return 0;if(a[6])return 1;if(b[6])return -1;return Math.sign((a[i+1]-b[i+1])*(i===4?-1:1))}
+export function shuffle(a,rng=Math.random){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+export function round(p,c,i){const a=p.shift(),b=c.shift();const outcome=compare(a,b,i);if(outcome>0)p.push(a,b);else if(outcome<0)c.push(b,a);else {p.push(a);c.push(b)}return {a,b,outcome,i}}
